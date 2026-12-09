@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Course Review Analytics | Denitta Davis</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2937;
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        /* Navigation */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #111827;
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #f8fafc;
+            padding: 90px 7%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .hero-label {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #111827;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #64748b;
+            max-width: 750px;
+            font-size: 17px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Common Sections */
+        section {
+            padding: 75px 7%;
+        }
+
+        .light-section {
+            background: #f8fafc;
+        }
+
+        h2 {
+            color: #111827;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #111827;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #64748b;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        /* Overview Cards */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .overview-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .overview-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Database Tables */
+        .database-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+        }
+
+        .database-table th,
+        .database-table td {
+            border: 1px solid #e5e7eb;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .database-table th {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Analysis Cards */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .analysis-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .number {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .analysis-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Project Screenshot Links */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .gallery-item h3 {
+            margin-bottom: 15px;
+        }
+
+        .view-link {
+            display: inline-block;
+            padding: 9px 16px;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .view-link:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Conclusion */
+        .conclusion {
+            max-width: 900px;
+            color: #64748b;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .overview-grid,
+            .analysis-grid,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+
+            .database-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .database-table th,
+            .database-table td {
+                padding: 9px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">DENITTA DAVIS</div>
+
+        <a href="./index.html" class="back-link">
+            ← Back to Portfolio
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+
+            <p class="hero-label">
+                SQL DATABASE PROJECT
+            </p>
+
+            <h1>
+                Online Course Review Analytics System
+            </h1>
+
+            <p>
+                A PostgreSQL-based database project developed to analyze
+                online course performance, student reviews, ratings,
+                user activity, and monthly review trends.
+            </p>
+
+            <div class="tags">
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Joins</span>
+                <span class="tag">Aggregations</span>
+                <span class="tag">Data Analysis</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Project Overview -->
+    <section>
+        <div class="container">
+
+            <h2>Project Overview</h2>
+
+            <p class="section-description">
+                Online learning platforms with a large number of courses
+                face challenges in identifying high-quality courses,
+                understanding student feedback, and monitoring user
+                engagement.
+
+                This project uses PostgreSQL to organize course and
+                review information and generate meaningful insights
+                through SQL queries.
+            </p>
+
+            <div class="overview-grid">
+
+                <div class="overview-card">
+                    <h3>Project Objective</h3>
+                    <p>
+                        Analyze course ratings, student feedback,
+                        user activity, and review patterns to
+                        understand course performance.
+                    </p>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Technology Used</h3>
+                    <p>
+                        PostgreSQL, SQL queries, joins,
+                        aggregate functions, GROUP BY,
+                        ORDER BY, and CASE statements.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="light-section">
+        <div class="container">
+
+            <h2>Problem Statement</h2>
+
+            <p class="section-description">
+                Platforms with many online courses need an efficient
+                way to understand course quality and user engagement.
+                The project focuses on three main challenges:
+            </p>
+
+            <div class="analysis-grid">
+
+                <div class="analysis-card">
+                    <h3>Course Quality</h3>
+                    <p>
+                        Identify high-quality courses using
+                        average student ratings.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>User Engagement</h3>
+                    <p>
+                        Detect inactive users and classify
+                        user activity based on reviews.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>Review Analysis</h3>
+                    <p>
+                        Understand student feedback and
+                        identify courses without reviews.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>Review Trends</h3>
+                    <p>
+                        Analyze monthly review patterns
+                        using SQL date functions.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Structure -->
+    <section>
+        <div class="container">
+
+            <h2>Database Structure</h2>
+
+            <p class="section-description">
+                The database consists of four relational tables
+                designed to store user details, course information,
+                enrollments, and reviews.
+            </p>
+
+            <table class="database-table">
+
+                <thead>
+                    <tr>
+                        <th>Table</th>
+                        <th>Key Fields</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Users</td>
+                        <td>id, name, email, joined_date</td>
+                        <td>Stores user information.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Courses</td>
+                        <td>course_id, course_name, category, created_at</td>
+                        <td>Stores course details.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Enrollments</td>
+                        <td>enrollment_id, user_id, course_id, enrolled_at</td>
+                        <td>Records course enrollments.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Reviews</td>
+                        <td>review_id, user_id, course_id, rating, review_text, review_date</td>
+                        <td>Stores ratings and student feedback.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <p class="section-description" style="margin-top:20px;">
+                Sample dataset: 30 users, 30 courses,
+                30 enrollments, and 30 reviews.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- SQL Analysis -->
+    <section class="light-section">
+        <div class="container">
+
+            <h2>SQL Analysis & Key Findings</h2>
+
+            <p class="section-description">
+                SQL queries were used to explore database records
+                and analyze course ratings, user activity,
+                and review trends.
+            </p>
+
+            <div class="analysis-grid">
+
+                <div class="analysis-card">
+                    <span class="number">01</span>
+                    <h3>View All Records</h3>
+                    <p>
+                        Retrieved records from users, courses,
+                        enrollments, and reviews tables using
+                        SELECT statements.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <span class="number">02</span>
+                    <h3>Average Rating Per Course</h3>
+                    <p>
+                        Used JOIN, AVG(), GROUP BY, and ORDER BY
+                        to calculate and rank course ratings.
+                        Several courses achieved a 5.00 average.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <span class="number">03</span>
+                    <h3>Courses With No Reviews</h3>
+                    <p>
+                        Used LEFT JOIN to identify courses
+                        that do not have matching review records.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <span class="number">04</span>
+                    <h3>Top 3 Highest-Rated Courses</h3>
+                    <p>
+                        Identified Data Structures,
+                        Cloud Computing, and PostgreSQL Mastery
+                        as the top three courses in the displayed results.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <span class="number">05</span>
+                    <h3>User Activity Classification</h3>
+                    <p>
+                        Used COUNT(), GROUP BY, and CASE
+                        statements to classify users as
+                        Highly Active, Moderate, or Inactive.
+                    </p>
+                </div>
+
+                <div class="analysis-card">
+                    <span class="number">06</span>
+                    <h3>Monthly Review Trend</h3>
+                    <p>
+                        Analyzed monthly review activity.
+                        The displayed results show 24 reviews
+                        in February 2024 and 6 reviews in March 2024.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Screenshots: Links Only -->
+    <section>
+        <div class="container">
+
+            <h2>Project Queries & Results</h2>
+
+            <p class="section-description">
+                Click on the links below to view the corresponding
+                PostgreSQL query and its output.
+            </p>
+
+            <div class="gallery">
+
+                <div class="gallery-item">
+                    <h3>01. View All Users</h3>
+                    <a href="online-course-assests/query-1.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>02. View All Courses</h3>
+                    <a href="online-course-assests/query-2.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>03. View All Enrollments</h3>
+                    <a href="online-course-assests/query-3.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>04. View All Reviews</h3>
+                    <a href="online-course-assests/query-4.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>05. Average Rating Per Course</h3>
+                    <a href="online-course-assests/query-9_avg_rating.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>06. Courses With No Reviews</h3>
+                    <a href="online-course-assests/query-5_Courses_noreviews.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>07. Top 3 Highest-Rated Courses</h3>
+                    <a href="online-course-assests/query-6_Top3_Courses.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>08. User Activity Classification</h3>
+                    <a href="online-course-assests/query-7_User_activity.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>09. Monthly Review Trend</h3>
+                    <a href="online-course-assests/query-8_MonthlyReview.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="view-link">
+                        View Query &amp; Result →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="light-section">
+        <div class="container">
+
+            <h2>Conclusion</h2>
+
+            <p class="conclusion">
+                This project demonstrates how PostgreSQL can be
+                used to manage relational databases and analyze
+                online course performance.
+
+                Through SQL queries, joins, aggregate functions,
+                and conditional statements, the project provides
+                insights into course ratings, student reviews,
+                user activity, and monthly review trends.
+
+                It strengthened my practical understanding of
+                SQL database management and data analysis.
+            </p>
+
+            <br>
+
+            <h3>Skills Demonstrated</h3>
+
+            <p class="conclusion">
+                PostgreSQL | SQL | Database Management |
+                Data Analysis | Joins | Aggregate Functions |
+                GROUP BY | CASE Statements
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Denitta Davis. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
